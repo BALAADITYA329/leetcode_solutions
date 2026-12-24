@@ -5,12 +5,9 @@
 #         self.next = next
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
-        cur=head
-        count=1
-        while cur and cur.next:
-            count+=1
-            cur=cur.next
-        cur=head
-        for i in range(count//2):
-            cur=cur.next
-        return cur
+        slow=head
+        fast=head
+        while fast and fast.next:
+            slow=slow.next
+            fast=fast.next.next
+        return slow
