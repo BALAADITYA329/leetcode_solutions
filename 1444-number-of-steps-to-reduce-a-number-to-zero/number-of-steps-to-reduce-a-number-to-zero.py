@@ -1,10 +1,10 @@
 class Solution:
     def numberOfSteps(self, num: int) -> int:
-        count=0
-        while num!=0:
-            count+=1
+        def steps(num):
+            if num==0:
+                return 0
             if num%2==0:
-                num=num//2
+                return 1+steps(num//2)
             else:
-                num=num-1
-        return count
+                return 1+steps(num-1)
+        return steps(num)
